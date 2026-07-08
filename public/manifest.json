@@ -1,0 +1,30 @@
+{
+  "short_name": "독서케어",
+  "name": "독서케어",
+  "description": "가족 구성원의 도서 대출 이력을 통합 관리하고 중복 대출을 방지하는 스마트 도서관 도우미 앱",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#146067",
+  "theme_color": "#146067",
+  "display": "standalone",
+  "orientation": "portrait"
+}

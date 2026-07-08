@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Information about the application user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "familyCode": { "type": "string", "description": "Family sharing group code" }
+      },
+      "required": ["uid", "email"]
+    },
+    "LibraryAccount": {
+      "title": "LibraryAccount",
+      "description": "Linked library account credentials",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner UID" },
+        "libraryName": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "lastSynced": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "libraryName", "username"]
+    },
+    "Loan": {
+      "title": "Loan",
+      "description": "Book loan record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner UID" },
+        "accountId": { "type": "string", "description": "ID of the LibraryAccount" },
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "publisher": { "type": "string" },
+        "publishDate": { "type": "string" },
+        "loanDate": { "type": "string", "format": "date" },
+        "returnDate": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["borrowed", "returned"] },
+        "libraryName": { "type": "string" }
+      },
+      "required": ["uid", "accountId", "title", "author", "loanDate", "returnDate", "status", "libraryName"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile documents"
+    },
+    "/library_accounts/{accountId}": {
+      "schema": "LibraryAccount",
+      "description": "Library account credentials"
+    },
+    "/loans/{loanId}": {
+      "schema": "Loan",
+      "description": "Book loan records"
+    }
+  }
+}

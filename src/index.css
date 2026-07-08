@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  /* Modern High-Contrast Color Palette */
+  --color-brand-primary: #1A56DB; /* High-contrast Royal Blue */
+  --color-brand-secondary: #059669; /* High-contrast Emerald Green */
+  --color-brand-accent: #D97706; /* High-contrast Warm Amber */
+  --color-brand-warm: #E11D48; /* High-contrast Deep Red */
+  --color-brand-soft: #F8FAFC; /* Crisp Clean Slate-50 Background */
+  --color-brand-ink: #0F172A; /* Crisp Slate-900 Dark Ink */
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-brand-soft)] text-[var(--color-brand-ink)];
+  }
+}
+
+.sticker-shadow {
+  box-shadow: 0 8px 0 rgba(0,0,0,0.05);
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+}
+
+.glass-panel {
+  @apply bg-white/80 backdrop-blur-md border border-white/20;
+}

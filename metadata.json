@@ -1,0 +1,8 @@
+{
+  "name": "독서케어",
+  "description": "가족 구성원의 도서 대출 이력을 통합 관리하고 중복 대출을 방지하는 스마트 도서관 도우미 앱입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
