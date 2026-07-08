@@ -12,22 +12,28 @@
     <link rel="apple-touch-icon" href="/icon.svg" />
     <title>독서케어</title>
 
-    <script>
+<script>
       (function() {
         var userAgent = navigator.userAgent.toLowerCase();
         var isKakaotalk = userAgent.indexOf('kakaotalk') !== -1;
         
         if (isKakaotalk) {
           var currentUrl = window.location.href;
-          if (userAgent.indexOf('iphone') !== -1 || userAgent.indexOf('ipad') !== -1 || userAgent.indexOf('ipod') !== -1) {
-            window.location.href = 'kakaotalk://web/openExternalApp?url=' + encodeURIComponent(currentUrl);
-          } else {
-            window.location.href = 'intent://' + currentUrl.replace(/https?:\/\//i, '') + '#Intent;scheme=https;package=com.android.chrome;end';
-          }
+          
+          // DOM이 로드된 후 실행하여 iOS 차단 정책 우회 및 실행 안정성 확보
+          window.addEventListener('DOMContentLoaded', function() {
+            if (userAgent.indexOf('iphone') !== -1 || userAgent.indexOf('ipad') !== -1 || userAgent.indexOf('ipod') !== -1) {
+              // iOS: location.replace를 사용하여 아웃링크 실행 (뒤로가기 갇힘 현상 방지)
+              window.location.replace('kakaotalk://web/openExternalApp?url=' + encodeURIComponent(currentUrl));
+            } else {
+              // Android: Chrome 앱으로 강제 이동 및 히스토리 대체
+              window.location.replace('intent://' + currentUrl.replace(/https?:\/\//i, '') + '#Intent;scheme=https;package=com.android.chrome;end');
+            }
+          });
         }
       })();
     </script>
-        
+
   </head>
   <body>
     <div id="root"></div>
