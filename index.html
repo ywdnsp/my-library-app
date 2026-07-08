@@ -11,6 +11,23 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/icon.svg" />
     <title>독서케어</title>
+
+    <script>
+      (function() {
+        var userAgent = navigator.userAgent.toLowerCase();
+        var isKakaotalk = userAgent.indexOf('kakaotalk') !== -1;
+        
+        if (isKakaotalk) {
+          var currentUrl = window.location.href;
+          if (userAgent.indexOf('iphone') !== -1 || userAgent.indexOf('ipad') !== -1 || userAgent.indexOf('ipod') !== -1) {
+            window.location.href = 'kakaotalk://web/openExternalApp?url=' + encodeURIComponent(currentUrl);
+          } else {
+            window.location.href = 'intent://' + currentUrl.replace(/https?:\/\//i, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+          }
+        }
+      })();
+    </script>
+        
   </head>
   <body>
     <div id="root"></div>
