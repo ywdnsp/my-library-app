@@ -684,7 +684,9 @@ export default function App() {
   const ITEMS_PER_PAGE = 30;
 
   const [accessToken, setAccessToken] = useState<string | null>(null);
-  const [spreadsheetUrlInput, setSpreadsheetUrlInput] = useState('https://docs.google.com/spreadsheets/d/1t8678s2lEI_HihLMzhlV69g-Llo6ehE0MVv8GEr09as/edit');
+  // No spreadsheet is baked into the app: each user pastes their own Google Sheets URL/ID.
+  // The last successfully synced URL is remembered per user, on this device only.
+  const [spreadsheetUrlInput, setSpreadsheetUrlInput] = useState('');
   const [isSheetsSyncing, setIsSheetsSyncing] = useState(false);
   const [sheetsSyncError, setSheetsSyncError] = useState<string | null>(null);
   const [sheetsSyncSuccess, setSheetsSyncSuccess] = useState<{ added: number, dupFile: number, dupDb: number } | null>(null);
@@ -779,6 +781,17 @@ export default function App() {
     });
     return () => unsubscribe();
   }, []);
+
+  // Restore the spreadsheet URL this user last synced on this device (there is no default sheet)
+  useEffect(() => {
+    if (!user?.uid) return;
+    try {
+      const saved = localStorage.getItem(`readingcare:spreadsheetUrl:${user.uid}`);
+      if (saved) setSpreadsheetUrlInput(prev => prev || saved);
+    } catch {
+      // localStorage can be unavailable (e.g. private browsing); syncing still works without it.
+    }
+  }, [user?.uid]);
 
   // User Profile Document Realtime Listener (keeps familyCode synced)
   useEffect(() => {
@@ -1060,6 +1073,15 @@ export default function App() {
       }
 
       await processAndImportBooks(values, '구글 스프레드시트');
+
+      // Remember this URL on the device so the user does not have to paste it again
+      try {
+        if (user?.uid) {
+          localStorage.setItem(`readingcare:spreadsheetUrl:${user.uid}`, spreadsheetUrlInput.trim());
+        }
+      } catch {
+        // ignore storage errors
+      }
 
     } catch (error: any) {
       console.error("Sheets sync failed:", error);
